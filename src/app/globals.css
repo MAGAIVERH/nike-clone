@@ -1,26 +1,35 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Fontes */
+  --font-bebas: var(--font-bebas);
+  --font-barlow: var(--font-barlow);
+
+  /* Cores Nike */
+  --color-nike-black: #111111;
+  --color-nike-white: #ffffff;
+  --color-nike-gray-light: #f5f5f5;
+  --color-nike-gray-mid: #e5e5e5;
+  --color-nike-gray-dark: #757575;
+  --color-nike-orange: #fa5400;
+  --color-nike-red: #fe0000;
+
+  /* Espaçamentos customizados */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+
+  /* Border radius */
+  --radius-nike: 0.25rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-barlow), sans-serif;
+  color: var(--color-nike-black);
+  background-color: var(--color-nike-white);
 }
