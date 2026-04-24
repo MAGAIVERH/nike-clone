@@ -13,23 +13,26 @@
   --color-nike-gray-dark: #757575;
   --color-nike-orange: #fa5400;
   --color-nike-red: #fe0000;
-
-  /* Espaçamentos customizados */
-  --spacing-18: 4.5rem;
-  --spacing-22: 5.5rem;
-
-  /* Border radius */
-  --radius-nike: 0.25rem;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-body {
-  font-family: var(--font-barlow), sans-serif;
-  color: var(--color-nike-black);
-  background-color: var(--color-nike-white);
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-barlow), sans-serif;
+    color: var(--color-nike-black);
+    background-color: var(--color-nike-white);
+    min-h-screen: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
 }
