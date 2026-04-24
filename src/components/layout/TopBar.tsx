@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const TOP_LINKS = [
   { label: 'Find a Store', href: '#' },
@@ -9,18 +10,40 @@ const TOP_LINKS = [
 
 export function TopBar() {
   return (
-    <div className="w-full bg-(--color-nike-gray-light) px-10 py-2">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between">
-        <div className="w-16" />
-        <nav className="flex items-center gap-4">
+    <div className="bg-nike-gray-light w-full">
+      <div className="mx-auto flex h-9 w-full items-center justify-between px-8 lg:px-12">
+        {/* Esquerda — Jordan + Converse */}
+        <div className="flex items-center gap-7">
+          <Link href="#" aria-label="Jordan">
+            <Image
+              src="/Jumpman_logo.png"
+              alt="Jordan"
+              width={18}
+              height={18}
+              className="h-5.5 w-5.5 object-contain"
+            />
+          </Link>
+          <Link href="#" aria-label="Converse">
+            <Image
+              src="/converse-logo.png"
+              alt="Converse"
+              width={64}
+              height={13}
+              className="h-4.5 w-auto object-contain"
+            />
+          </Link>
+        </div>
+
+        {/* Direita — links com separadores */}
+        <nav className="flex items-center">
           {TOP_LINKS.map((item, index) => (
-            <span key={item.label} className="flex items-center gap-4">
+            <span key={item.label} className="flex items-center">
               {index > 0 && (
-                <span className="text-nike-gray-dark text-[10px]">|</span>
+                <span className="text-nike-gray-dark px-4 text-[11px]">|</span>
               )}
               <Link
                 href={item.href}
-                className="text-nike-black hover:text-nike-gray-dark text-[11px] transition-colors"
+                className="text-nike-black hover:text-nike-gray-dark text-[12px] font-medium transition-colors"
               >
                 {item.label}
               </Link>
