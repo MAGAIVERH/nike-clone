@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Bebas_Neue, Barlow } from 'next/font/google'
+
 import './globals.css'
+import { Navbar } from '@/components/layout'
 
 const bebasNeue = Bebas_Neue({
   weight: '400',
@@ -30,6 +32,8 @@ export default function RootLayout({
         className={`${bebasNeue.variable} ${barlow.variable} font-barlow antialiased`}
         suppressHydrationWarning
       >
+        <Navbar />
+
         {children}
       </body>
     </html>
